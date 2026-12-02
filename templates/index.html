@@ -4,29 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>モンスター討伐 RPG</title>
+    <title>Monster Battle</title>
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
-
 <main class="game">
 
-    <header>
-        <div class="subtitle">FANTASY BATTLE RPG</div>
-        <h1>⚔️ モンスター討伐</h1>
-        <p>勇者よ、モンスターを倒せ！</p>
-    </header>
-
+    <!-- 戦闘画面 -->
     <section class="battle">
 
-        <div class="character hero">
+        <div class="character">
             <div class="character-icon">🛡️</div>
             <h2>勇者</h2>
-            <div class="hp-label">
-                HP {{ hp }} / 10
-            </div>
+            <div class="hp-label">HP {{ hp }} / 10</div>
             <div class="hp-bar">
                 <div class="hp-fill"
                      style="width: {{ hp * 10 }}%"></div>
@@ -35,12 +27,10 @@
 
         <div class="vs">VS</div>
 
-        <div class="character monster">
+        <div class="character">
             <div class="character-icon">👹</div>
             <h2>モンスター</h2>
-            <div class="hp-label">
-                HP {{ monster_hp }} / 13
-            </div>
+            <div class="hp-label">HP {{ monster_hp }} / 13</div>
             <div class="hp-bar monster-bar">
                 <div class="hp-fill monster-fill"
                      style="width: {{ monster_hp / 13 * 100 }}%"></div>
@@ -49,10 +39,10 @@
 
     </section>
 
+    <!-- 戦闘状態 -->
     <section class="status">
         {% if status == "playing" %}
             <div class="status-title">⚔️ 戦闘中</div>
-            <p>{{ turn }} ターン経過</p>
         {% elif status == "win" %}
             <div class="result win">🎉 VICTORY!</div>
             <p>モンスターを倒した！</p>
@@ -62,30 +52,29 @@
         {% endif %}
     </section>
 
+    <!-- 行動選択 -->
     <section class="actions">
-        <h2>行動を選択してください</h2>
-
         <form method="POST" class="action-buttons">
 
             <button name="action" value="physical"
                     class="action physical"
                     {% if status != "playing" %}disabled{% endif %}>
-                ⚔️ <span>物理攻撃</span>
-                <small>0～5 ダメージ</small>
+                <span class="action-icon">⚔️</span>
+                <span>物理</span>
             </button>
 
             <button name="action" value="magic"
                     class="action magic"
                     {% if status != "playing" %}disabled{% endif %}>
-                ✨ <span>魔法攻撃</span>
-                <small>3 ダメージ</small>
+                <span class="action-icon">✨</span>
+                <span>魔法</span>
             </button>
 
             <button name="action" value="heal"
                     class="action heal"
                     {% if status != "playing" %}disabled{% endif %}>
-                💚 <span>回復</span>
-                <small>2～4 HP回復</small>
+                <span class="action-icon">💚</span>
+                <span>回復</span>
             </button>
 
         </form>
@@ -97,6 +86,7 @@
         </form>
     </section>
 
+    <!-- バトルログ -->
     <section class="battle-log">
         <h2>📜 バトルログ</h2>
         <div class="log-content">
@@ -106,11 +96,11 @@
         </div>
     </section>
 
+    <!-- ターン数は最後 -->
     <footer>
-        PYTHON RPG PROJECT
+        TURN : {{ turn }}
     </footer>
 
 </main>
-
 </body>
 </html>
