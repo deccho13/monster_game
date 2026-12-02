@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>モンスター討伐 RPG</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="game">
+
+    <header>
+        <div class="subtitle">FANTASY BATTLE RPG</div>
+        <h1>⚔️ モンスター討伐</h1>
+        <p>勇者よ、モンスターを倒せ！</p>
+    </header>
+
+    <section class="battle">
+
+        <div class="character hero">
+            <div class="character-icon">🛡️</div>
+            <h2>勇者</h2>
+            <div class="hp-label">
+                HP {{ hp }} / 10
+            </div>
+            <div class="hp-bar">
+                <div class="hp-fill"
+                     style="width: {{ hp * 10 }}%"></div>
+            </div>
+        </div>
+
+        <div class="vs">VS</div>
+
+        <div class="character monster">
+            <div class="character-icon">👹</div>
+            <h2>モンスター</h2>
+            <div class="hp-label">
+                HP {{ monster_hp }} / 13
+            </div>
+            <div class="hp-bar monster-bar">
+                <div class="hp-fill monster-fill"
+                     style="width: {{ monster_hp / 13 * 100 }}%"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="status">
+        {% if status == "playing" %}
+            <div class="status-title">⚔️ 戦闘中</div>
+            <p>{{ turn }} ターン経過</p>
+        {% elif status == "win" %}
+            <div class="result win">🎉 VICTORY!</div>
+            <p>モンスターを倒した！</p>
+        {% else %}
+            <div class="result lose">💀 GAME OVER</div>
+            <p>勇者は力尽きた……</p>
+        {% endif %}
+    </section>
+
+    <section class="actions">
+        <h2>行動を選択してください</h2>
+
+        <form method="POST" class="action-buttons">
+
+            <button name="action" value="physical"
+                    class="action physical"
+                    {% if status != "playing" %}disabled{% endif %}>
+                ⚔️ <span>物理攻撃</span>
+                <small>0～5 ダメージ</small>
+            </button>
+
+            <button name="action" value="magic"
+                    class="action magic"
+                    {% if status != "playing" %}disabled{% endif %}>
+                ✨ <span>魔法攻撃</span>
+                <small>3 ダメージ</small>
+            </button>
+
+            <button name="action" value="heal"
+                    class="action heal"
+                    {% if status != "playing" %}disabled{% endif %}>
+                💚 <span>回復</span>
+                <small>2～4 HP回復</small>
+            </button>
+
+        </form>
+
+        <form method="POST">
+            <button name="action" value="reset" class="restart">
+                🔄 もう一度戦う
+            </button>
+        </form>
+    </section>
+
+    <section class="battle-log">
+        <h2>📜 バトルログ</h2>
+        <div class="log-content">
+            {% for log in logs %}
+                <p>{{ log }}</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <footer>
+        PYTHON RPG PROJECT
+    </footer>
+
+</main>
+
+</body>
+</html>
